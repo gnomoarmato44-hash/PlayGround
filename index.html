@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="it">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NIGHT RECORD</title><link rel="stylesheet" href="src/style.css"></head>
+<body>
+<canvas id="game" width="960" height="540"></canvas>
+<div id="ui"><div id="brand">NIGHT<span>RECORD</span></div><div id="status"><div>REC <b id="recTime">00:00</b></div><div>FILM <b id="film">100%</b></div></div><div id="alert"><b>AWAKE</b><div class="bar"><i id="awake"></i></div></div></div>
+<div id="intro"><div class="box"><div class="red">◉ NIGHT RECORD</div><h1>CAM 04 — NIGHT SHIFT</h1><p>Trova le tracce nel corridoio buio.<br>Registra solo nei punti sicuri.<br>Se la coinquilina si sveglia, scappa.</p><div class="controls"><kbd>WASD</kbd> Muovi <kbd>SHIFT</kbd> Corri <kbd>E</kbd> Registra <kbd>R</kbd> Esci</div><button id="start">AVVIA RIPRESA</button></div></div>
+<div id="pause"><div class="box"><h2>RIPRESA INTERROTTA</h2><button id="resume">RIPRendi</button></div></div>
+<div id="ending"><div class="box"><div class="red" id="endTag">SEGNALE PERSO</div><h1 id="endTitle">TERMINATO</h1><p id="endText"></p><button id="again">RIGIOCA</button></div></div>
+<div id="touch"><div id="pad"><i id="stick"></i></div><button id="record" class="action">REC</button><button id="run" class="action">RUN</button></div>
+<script type="module" src="src/game.js"></script>
+</body></html>
