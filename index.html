@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nightglass — Field Notes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--ink:#dce7dc;--muted:#87998e;--mint:#9ae6bd;--gold:#ffcf77;--panel:#101b1beF;--line:#314544}
+*{box-sizing:border-box}body{margin:0;background:#091112;color:var(--ink);font-family:'Space Grotesk',sans-serif;min-height:100vh;display:grid;place-items:center;overflow:hidden}
+#app{width:min(1120px,96vw);padding:18px 0}.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}.brand{display:flex;align-items:center;gap:12px}.mark{width:32px;height:32px;background:#a6e3b8;display:grid;place-items:center;color:#14231d;font-weight:700;font-size:19px;box-shadow:4px 4px 0 #315647}.brand h1{font-size:14px;letter-spacing:.2em;margin:0;font-weight:700}.brand small{display:block;color:#89a198;font:10px 'DM Mono',monospace;letter-spacing:.12em;margin-top:3px}.top-right{font:10px 'DM Mono',monospace;color:#91a69d;letter-spacing:.08em}.frame{position:relative;border:1px solid #354a48;background:#081211;box-shadow:0 18px 80px #0009}.screen{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;cursor:none}.vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 95px 28px #061011a8,inset 0 0 2px 2px #09110f}.hud{position:absolute;inset:0;pointer-events:none}.hudtop{position:absolute;top:17px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-start;font:10px 'DM Mono',monospace;letter-spacing:.07em;color:#d4e5d7;text-shadow:0 2px #0a1111}.tag{padding:7px 9px;background:#0a1414b8;border:1px solid #54716a7a}.tag b{color:var(--mint);font-weight:500}.rec{color:#ff826e!important}.rec:before{content:'';display:inline-block;width:7px;height:7px;background:#ef6c59;border-radius:50%;margin-right:7px;box-shadow:0 0 8px #f56855;animation:blink 1s infinite}@keyframes blink{50%{opacity:.3}}.hudbottom{position:absolute;left:20px;right:20px;bottom:15px;display:flex;justify-content:space-between;align-items:end}.meter{width:172px}.meter-label{display:flex;justify-content:space-between;font:9px 'DM Mono',monospace;letter-spacing:.11em;color:#c5d5c9;margin-bottom:6px}.track{height:6px;background:#1a2a27;border:1px solid #39534a}.fill{height:100%;width:100%;background:#a2e8b6;transition:width .25s}.fill.danger{background:#ff977c}.hint{font:9px 'DM Mono',monospace;line-height:1.75;color:#b0c1b6;background:#0b1413b9;padding:7px 10px;text-align:right}.footer{display:flex;justify-content:space-between;padding:11px 2px 0;color:#7e9388;font:9px 'DM Mono',monospace;letter-spacing:.08em}.footer strong{color:#b6c8bc;font-weight:400}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#081311df,#081311b6,#081311df);padding:20px}.card{width:min(510px,92%);background:#101b1bf2;border:1px solid #52675d;padding:25px 28px;box-shadow:8px 8px 0 #07100f}.eyebrow{font:9px 'DM Mono',monospace;color:var(--mint);letter-spacing:.2em;text-transform:uppercase}.card h2{font-size:30px;line-height:1.05;margin:11px 0 9px;letter-spacing:-.04em}.card p{font-size:13px;color:#acbdb1;line-height:1.6;margin:0 0 16px}.row{display:flex;gap:8px;margin:12px 0 18px}.choice{flex:1;background:#142421;border:1px solid #334b42;padding:9px;color:#b9c9bf;font:10px 'DM Mono',monospace;cursor:pointer}.choice.selected{border-color:var(--mint);color:var(--mint);background:#193329}.primary{border:0;background:var(--mint);color:#14231d;padding:12px 17px;font:700 11px 'DM Mono',monospace;letter-spacing:.11em;cursor:pointer;box-shadow:4px 4px 0 #315647}.primary:hover{background:#c2f5cf;transform:translate(-1px,-1px)}.card .note{font:9px 'DM Mono',monospace;color:#81958a;margin:15px 0 0}.hidden{display:none!important}.toast{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#101b1beF;border:1px solid #9ae6bd;padding:12px 18px;color:#dff4e3;font:11px 'DM Mono',monospace;letter-spacing:.08em;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}.focusring{position:absolute;width:24px;height:24px;border:1px solid #c8f3d4;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:.8}.focusring:before,.focusring:after{content:'';position:absolute;background:#c8f3d4}.focusring:before{height:1px;width:34px;left:-6px;top:11px}.focusring:after{width:1px;height:34px;top:-6px;left:11px}.progress{font:9px 'DM Mono',monospace;color:#b6c7bc;background:#0b1413b9;padding:7px 10px}
+@media(max-width:700px){#app{width:100vw;padding:0}.topbar,.footer{padding-left:12px;padding-right:12px}.frame{border-left:0;border-right:0}.hudtop{top:8px;left:9px;right:9px}.hudbottom{left:9px;right:9px;bottom:8px}.meter{width:120px}.hint{font-size:7px;padding:4px 6px}.card{padding:18px}.card h2{font-size:24px}.row{gap:4px}.choice{font-size:8px;padding:8px 4px}}
+</style>
+</head>
+<body>
+<main id="app">
+ <header class="topbar"><div class="brand"><div class="mark">✳</div><div><h1>NIGHTGLASS</h1><small>NOCTURNAL FIELD NOTES · VOL. 01</small></div></div><div class="top-right">EST. 02:14 AM &nbsp; / &nbsp; MILE 07</div></header>
+ <section class="frame" id="frame">
+  <canvas class="screen" id="screen" width="480" height="270" aria-label="Pixel art moonlit greenhouse game"></canvas><div class="vignette"></div>
+  <div class="hud" id="hud">
+   <div class="hudtop"><div class="tag">GREENHOUSE <b>04</b> &nbsp;·&nbsp; NIGHT <b id="night">01</b></div><div class="tag"><span class="rec">REC</span> <span id="recState">STANDBY</span></div></div>
+   <div class="focusring" id="focusring"></div>
+   <div class="hudbottom"><div class="meter"><div class="meter-label"><span>BATTERY</span><span id="batteryText">100%</span></div><div class="track"><div class="fill" id="batteryFill"></div></div><div class="meter-label" style="margin:7px 0 0"><span>DISTURBANCE</span><span id="hushText">0%</span></div><div class="track"><div class="fill" id="hushFill" style="background:#ffc675;width:0%"></div></div></div><div class="progress" id="progressText">SPECIMENS &nbsp; 0 / 5</div><div class="hint">MOVE MOUSE TO AIM · SCROLL TO FOCUS<br><b style="color:#e0ede2">CLICK</b> SHUTTER &nbsp; <b style="color:#e0ede2">SPACE</b> SNAP &nbsp; <b style="color:#e0ede2">R</b> RELOAD</div></div>
+  </div>
+  <div class="overlay" id="overlay"><div class="card" id="startCard"><div class="eyebrow">A quiet little expedition</div><h2>Catch the night<br>before it fades.</h2><p>The old glasshouse is full of tiny lives that only appear after midnight. Photograph five elusive visitors and fill your field journal before dawn. Easy does it—the flash and shutter disturb them.</p><div class="eyebrow">CHOOSE YOUR FILM STOCK</div><div class="row"><button class="choice selected" data-stock="soft">SOFT GLOW<br><span style="color:#83968b">gentle · forgiving</span></button><button class="choice" data-stock="silver">SILVER GRAIN<br><span style="color:#83968b">crisp · sensitive</span></button><button class="choice" data-stock="amber">AMBER HOUR<br><span style="color:#83968b">warm · balanced</span></button></div><button class="primary" id="beginBtn">ENTER THE GLASSHOUSE →</button><div class="note">A / D or ← / → pan · aim for the glowing visitors · keep your hand steady.</div></div>
+   <div class="card hidden" id="endCard"><div class="eyebrow" id="endEyebrow">FIELD NOTES COMPLETE</div><h2 id="endTitle">Beautifully observed.</h2><p id="endText"></p><button class="primary" id="againBtn">ANOTHER NIGHT →</button><div class="note">Your best field notes stay in the journal.</div></div>
+  </div><div class="toast" id="toast">A perfect little moment.</div>
+ </section>
+ <footer class="footer"><span>FIELD JOURNAL &nbsp; <strong id="journalCount">0 ENTRIES</strong></span><span>NO FLASH · TAKE ONLY PHOTOGRAPHS</span></footer>
+</main>
+<script>
+(()=>{
+const c=document.getElementById('screen'),ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
+const frame=document.getElementById('frame'),overlay=document.getElementById('overlay'),startCard=document.getElementById('startCard'),endCard=document.getElementById('endCard');
+const batteryFill=document.getElementById('batteryFill'),hushFill=document.getElementById('hushFill'),toast=document.getElementById('toast'),ring=document.getElementById('focusring');
+let mode='menu',stock='soft',battery=100,hush=0,photos=0,night=1,pan=0,aim={x:240,y:140},focus=0,elapsed=0,toastTimer=0,flash=0;
+let journal=Number(localStorage.getItem('nightglass-journal')||0);
+document.getElementById('journalCount').textContent=journal+' '+(journal===1?'ENTRY':'ENTRIES');
+const specs=[{name:'Luna moth',x:76,y:104,color:'#c4f1b3',size:1.2,drift:1.1},{name:'Glasswing',x:171,y:142,color:'#a8d7e8',size:1,drift:1.5},{name:'Firefly',x:286,y:92,color:'#ffe58b',size:.65,drift:2},{name:'Hummingbird moth',x:377,y:129,color:'#f0b9a2',size:1.1,drift:1.3},{name:'Moonflower',x:427,y:166,color:'#d8c6f3',size:1.05,drift:.7}];
+let found=new Set();
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function line(x,y,x2,y2,col,w=1){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke()}
+function drawPlant(x,y,s,flower){rect(x,y,2,42*s,'#24493b');rect(x-9*s,y+18*s,10*s,4*s,'#32634a');rect(x+1*s,y+28*s,12*s,4*s,'#2b5841');rect(x-13*s,y+14*s,8*s,4*s,'#3b7653');rect(x-10*s,y+13*s,5*s,3*s,'#589066');rect(x+8*s,y+27*s,5*s,3*s,'#578862');if(flower){rect(x-5*s,y-9*s,12*s,10*s,flower);rect(x-2*s,y-12*s,6*s,16*s,flower);rect(x-1*s,y-4*s,4*s,4*s,'#ffe7a2')}}
+function drawScene(t){
+ // night sky and greenhouse silhouette
+ rect(0,0,480,270,'#102321');rect(0,0,480,95,'#142d2b');
+ for(let i=0;i<28;i++){const x=(i*83+21)%480,y=(i*47+11)%83;rect(x,y,1,1,i%4===0?'#d7e9be':'#789b89')}
+ rect(0,83,480,4,'#52695b');rect(0,87,480,3,'#1d3631');
+ // arched glass roof ribs
+ for(let x=-30;x<520;x+=78){line(x,86,x+40,0,'#50675d',2);line(x+40,0,x+78,86,'#50675d',2)}
+ line(0,2,480,2,'#82907a');
+ // hazy moon
+ rect(359-pan*.1,27,24,24,'#d7d79e');rect(365-pan*.1,22,18,24,'#142d2b');rect(367-pan*.1,33,5,4,'#babe91');
+ // back beds
+ rect(0,190,480,80,'#14221c');rect(0,208,480,11,'#3e392a');rect(0,220,480,50,'#302d22');
+ // window glass reflections
+ rect(32,38,2,39,'#53756a');rect(116,24,2,53,'#53756a');rect(199,36,2,42,'#53756a');rect(282,22,2,55,'#53756a');rect(367,36,2,42,'#53756a');rect(450,24,2,53,'#53756a');
+ // plant layer with pan
+ for(let i=0;i<9;i++){let x=((i*61-pan*1.1)%550+550)%550-30;drawPlant(x,178+(i%3)*7,0.75+(i%3)*.17,i%3===0?'#d99d9d':i%3===1?'#e4d58c':'#b89ad0')}
+ for(let i=0;i<5;i++){let x=((i*108+37-pan*.62)%550+550)%550-30;drawPlant(x,149+(i%2)*18,1.15,i%2===0?'#dec08d':'#e8c1ce')}
+ // pots and floor highlights
+ for(let i=0;i<6;i++){let x=((i*93+15-pan*.8)%550+550)%550-30;rect(x,224,31,16,'#714b38');rect(x-2,221,35,5,'#b08459');rect(x+4,228,3,2,'#d3a875')}
+ // wandering visitors
+ specs.forEach((s,i)=>{if(found.has(i))return;let px=s.x-pan*.5+Math.sin(t*.001*s.drift+i)*7,py=s.y+Math.sin(t*.002*s.drift+i*2)*4;let glow=ctx.createRadialGradient(px,py,1,px,py,17*s.size);glow.addColorStop(0,s.color+'aa');glow.addColorStop(1,s.color+'00');ctx.fillStyle=glow;ctx.fillRect(px-20*s.size,py-20*s.size,40*s.size,40*s.size);if(i===4){ // flower glows at its bed
+ drawPlant(px,py+27,1,s.color);rect(px-3,py+20,7,5,'#ffe5a0');
+ }else if(i===2){rect(px-1,py-2,3,4,'#fff0a1');rect(px-2,py-4,2,2,'#eaffb2');rect(px+1,py-5,1,2,'#fff5b0')}
+ else {let wing=Math.sin(t*.012+i)*2;rect(px-1,py-2,3,6,'#526253');rect(px-7,py-4+wing,6,4,s.color);rect(px+2,py-4-wing,6,4,s.color);rect(px-5,py-6+wing,4,2,'#e6edc4');rect(px+2,py-6-wing,4,2,'#e6edc4');rect(px-1,py+3,2,4,'#c7c394')}});
+ // drifting dust and film grain
+ for(let i=0;i<30;i++){let x=(i*137+Math.floor(t*.009*(i%3+1)))%480,y=(i*71+Math.floor(t*.004*(i%2+1)))%230;rect(x,y,1,1,'#d5e8ce22')}
+ // aim beam
+ const cx=aim.x,cy=aim.y;let grad=ctx.createRadialGradient(cx,cy,1,cx,cy,105);grad.addColorStop(0,'#d7e3be18');grad.addColorStop(.72,'#b6ceb710');grad.addColorStop(1,'#0a111100');ctx.fillStyle=grad;ctx.fillRect(cx-110,cy-110,220,220);
+ if(flash>0){ctx.fillStyle=`rgba(235,246,218,${flash*.62})`;ctx.fillRect(0,0,480,270);flash=Math.max(0,flash-.065)}
+}
+// Stable frame delta keeps the battery and dawn timer consistent.
+let prev=0;function loop(now){let dt=Math.min(40,prev?now-prev:16);prev=now;drawScene(now);if(mode==='playing'){elapsed+=dt;battery=Math.max(0,battery-(stock==='soft'?.00018:.00025)*dt);hush=Math.max(0,hush-(stock==='soft'?.0026:.0021)*dt);if(battery<=0){finish(false,'The camera ran out of charge. The visitors slipped away into the dark.')}else if(elapsed>=115000){finish(photos>=5,'Dawn reached the glasshouse. '+photos+' visitor'+(photos===1?'':'s')+' made it into your journal.')}updateHud()};requestAnimationFrame(loop)}
+function updateHud(){document.getElementById('batteryText').textContent=Math.ceil(battery)+'%';batteryFill.style.width=battery+'%';batteryFill.classList.toggle('danger',battery<25);document.getElementById('hushText').textContent=Math.floor(hush)+'%';hushFill.style.width=hush+'%';hushFill.style.background=hush>65?'#ef796b':'#ffc675';document.getElementById('progressText').innerHTML='SPECIMENS &nbsp; '+photos+' / 5';document.getElementById('night').textContent=String(night).padStart(2,'0');document.getElementById('recState').textContent=mode==='playing'?'RECORDING':'STANDBY'}
+function position(e){const r=c.getBoundingClientRect();aim.x=(e.clientX-r.left)/r.width*480;aim.y=(e.clientY-r.top)/r.height*270;ring.style.left=(e.clientX-frame.getBoundingClientRect().left)+'px';ring.style.top=(e.clientY-frame.getBoundingClientRect().top)+'px'}
+function snap(){if(mode!=='playing')return;if(battery<3){showToast('BATTERY TOO LOW');return}battery=Math.max(0,battery-3.5);hush=Math.min(100,hush+(stock==='soft'?8:stock==='silver'?14:10));flash=.32;const target=specs.map((s,i)=>({s,i,x:s.x-pan*.5+Math.sin(performance.now()*.001*s.drift+i)*7,y:s.y+Math.sin(performance.now()*.002*s.drift+i*2)*4})).filter(o=>!found.has(o.i)).map(o=>({...o,d:Math.hypot(o.x-aim.x,o.y-aim.y)})).sort((a,b)=>a.d-b.d)[0];
+ if(target&&target.d<=(stock==='soft'?31:stock==='silver'?20:25)){if(focus>35){found.add(target.i);photos++;journal++;localStorage.setItem('nightglass-journal',journal);document.getElementById('journalCount').textContent=journal+' '+(journal===1?'ENTRY':'ENTRIES');showToast('RECORDED · '+target.s.name.toUpperCase());if(photos>=5){setTimeout(()=>finish(true,'Five beautiful sightings, carefully observed. The glasshouse will remember your quiet visit.'),550)}}else showToast('OUT OF FOCUS · HOLD AIM A MOMENT')}else showToast(target&&target.d<62?'CLOSE · FIND THE FOCUS':'NOTHING IN FRAME');if(hush>=100)setTimeout(()=>finish(false,'One last shutter was too much. The visitors vanished into the leaves.'),300);updateHud()}
+function showToast(txt){toast.textContent=txt;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1250)}
+function finish(win,text){if(mode!=='playing')return;mode='end';overlay.classList.remove('hidden');startCard.classList.add('hidden');endCard.classList.remove('hidden');document.getElementById('endEyebrow').textContent=win?'FIELD NOTES COMPLETE':'THE NIGHT WENT QUIET';document.getElementById('endTitle').textContent=win?'Beautifully observed.':'The visitors slipped away.';document.getElementById('endText').textContent=text+' You collected '+photos+' of 5 field notes.';document.getElementById('recState').textContent='STANDBY'}
+function begin(){mode='playing';overlay.classList.add('hidden');startCard.classList.add('hidden');endCard.classList.add('hidden');battery=100;hush=0;photos=0;elapsed=0;found=new Set();pan=0;prev=performance.now();updateHud()}
+document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');stock=b.dataset.stock}));document.getElementById('beginBtn').onclick=begin;document.getElementById('againBtn').onclick=()=>{night++;overlay.classList.remove('hidden');startCard.classList.remove('hidden');endCard.classList.add('hidden')};
+c.addEventListener('pointermove',position);c.addEventListener('pointerdown',e=>{position(e);snap()});window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();snap()}if(mode==='playing'&&(e.key==='ArrowLeft'||e.key.toLowerCase()==='a'))pan=Math.max(-120,pan-14);if(mode==='playing'&&(e.key==='ArrowRight'||e.key.toLowerCase()==='d'))pan=Math.min(120,pan+14);if(e.key.toLowerCase()==='r'&&mode==='playing'){hush=Math.max(0,hush-18);showToast('STEADY YOUR BREATH');updateHud()}});
+c.addEventListener('wheel',e=>{if(mode==='playing'){focus=Math.max(0,Math.min(100,focus+(e.deltaY<0?14:-14)));showToast(focus>60?'FOCUS LOCKED':'ADJUSTING FOCUS')}},{passive:true});
+// focus improves with patient steady aim; status reflected through shutter quality
+let steady=0,prevAim={x:240,y:140};c.addEventListener('pointermove',()=>{let d=Math.hypot(aim.x-prevAim.x,aim.y-prevAim.y);steady=d<1.6?Math.min(100,steady+4):Math.max(0,steady-10);prevAim={...aim};focus=Math.max(focus,steady)});
+requestAnimationFrame(loop);updateHud();
+})();
+</script>
+</body>
+</html>
